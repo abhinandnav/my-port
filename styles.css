@@ -1986,6 +1986,18 @@ body.has-modal .scene-glow {
 /* Full-bleed PDF slide images in case studies */
 
 
+.case-slide-figure {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.case-slide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* HMW blockquote */
 .hmw-quote {
   margin: 0;
