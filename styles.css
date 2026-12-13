@@ -1984,17 +1984,7 @@ body.has-modal .scene-glow {
 }
 
 /* Full-bleed PDF slide images in case studies */
-.case-slide-figure {
-  margin: 0;
-  padding: 0;
-  line-height: 0;
-}
 
-.case-slide-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 
 /* HMW blockquote */
 .hmw-quote {
@@ -3848,8 +3838,6 @@ body.has-modal .scene-glow {
 }
 
 /* Research figures */
-.fridge-photo { aspect-ratio: 1.65; border-radius: 18px; overflow: hidden; }
-.fridge-photo img { display: block; width: 222%; max-width: none; transform: translateX(-55%); }
 .field-grid {
   --field: #204e46;
   --highlight: #f4bc75;
@@ -3906,7 +3894,6 @@ body.has-modal .scene-glow {
   gap: clamp(20px, 3vw, 44px);
   margin-top: 30px;
 }
-.process-stage img { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #241d17; border-radius: 14px; }
 .process-stage h3 { margin: 0; color: var(--accent); font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; }
 .process-stage button { padding: 0; text-decoration: underline; text-underline-offset: 5px; }
 .pivot-flow ol { grid-template-columns: repeat(3,1fr); gap: 32px; margin: 12px 0 32px; list-style: none; }
@@ -3918,3 +3905,16 @@ body.has-modal .scene-glow {
   .process-stage:not([hidden]), .pivot-flow ol { grid-template-columns: 1fr; }
   .pivot-flow li + li::before { content: "↓"; left: 50%; top: -16px; }
 }
+
+.process-map {
+  display: block;
+  width: 100%;
+  background: var(--accent);
+  border-radius: 18px;
+  text-anchor: middle;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.field-comparison { padding: 24px; border-left: 3px solid #9c5438; background: #fffaf0; }
+.field-comparison h3 { color: #762f20; margin: 0; }
+.field-comparison p + h3 { margin-top: 28px; }
