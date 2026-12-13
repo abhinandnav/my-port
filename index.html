@@ -400,6 +400,10 @@
             <span><b>Audience</b> Students &amp; shared homes</span>
             <span><b>Focus</b> Food inventory visibility</span>
           </div>
+          <div class="study-actions">
+            <button type="button" data-jump="fridge-demo">Try the demo ↓</button>
+            <span data-reading-time></span>
+          </div>
         </div>
         <div class="fridge-hero-visual" aria-label="Concept illustration of a smart fridge inventory display">
           <div class="fridge-screen">
@@ -415,11 +419,14 @@
 
       <nav class="story-nav" aria-label="FridgeMate case study sections">
         <button type="button" data-jump="fridge-overview">Overview</button>
+        <button type="button" data-jump="fridge-process">Process</button>
         <button type="button" data-jump="fridge-research">Research</button>
         <button type="button" data-jump="fridge-ideation">Ideation</button>
         <button type="button" data-jump="fridge-pivot">Pivot</button>
         <button type="button" data-jump="fridge-solution">Solution</button>
         <button type="button" data-jump="fridge-features">Features</button>
+        <button type="button" data-jump="fridge-demo">Demo</button>
+        <button type="button" data-jump="fridge-review">Evaluation</button>
       </nav>
 
       <!-- Overview -->
@@ -433,46 +440,97 @@
         </div>
       </section>
 
+      <section class="story-section process" id="fridge-process">
+        <p class="section-number">Design process · explore the steps</p>
+        <h2>From forgotten leftovers to a door display</h2>
+        <div class="process-steps" role="group" aria-label="Design stages">
+          <button type="button" aria-pressed="true" aria-controls="fridge-stage-0"><b>01</b> Observe</button>
+          <button type="button" aria-pressed="false" aria-controls="fridge-stage-1"><b>02</b> Reframe</button>
+          <button type="button" aria-pressed="false" aria-controls="fridge-stage-2"><b>03</b> Design</button>
+          <button type="button" aria-pressed="false" aria-controls="fridge-stage-3"><b>04</b> Evaluate</button>
+        </div>
+        <div aria-live="polite">
+          <div class="process-stage" id="fridge-stage-0">
+            <img src="assets/fridgemate/slide-02.png" alt="The fridge and the original hypothesis" loading="lazy">
+            <div>
+              <h3>The problem started before food spoiled</h3>
+              <p>Finding forgotten leftovers made me wonder how often people lose track of food. I used 20 survey responses and six interviews to explore what people remembered about each item.</p>
+              <button type="button" data-jump="fridge-research">Explore the research ↓</button>
+            </div>
+          </div>
+          <div class="process-stage" id="fridge-stage-1" hidden>
+            <img src="assets/fridgemate/slide-06.png" alt="Early spoilage detection concept" loading="lazy">
+            <div>
+              <h3>A warning can come too late</h3>
+              <p>My first concept combined sensors with a manual log. Even if a sensor flagged spoilage, it might not identify the container. I shifted the question to what someone needs to see while planning dinner.</p>
+              <button type="button" data-jump="fridge-pivot">Compare the concepts ↓</button>
+            </div>
+          </div>
+          <div class="process-stage" id="fridge-stage-2" hidden>
+            <img src="assets/fridgemate/slide-09.png" alt="Revised fridge door display concept" loading="lazy">
+            <div>
+              <h3>Make the next meal easier to plan</h3>
+              <p>I put the inventory where someone decides what to cook. A photo answers “what is it?” and a date answers “when did it go in?”. A shared display gives everyone access to the same record.</p>
+              <button type="button" data-jump="fridge-features">Follow the item flow ↓</button>
+            </div>
+          </div>
+          <div class="process-stage" id="fridge-stage-3" hidden>
+            <img src="assets/fridgemate/slide-11.png" alt="Inventory with storage dates and attention badges" loading="lazy">
+            <div>
+              <h3>Can someone fix a wrong match?</h3>
+              <p>I added a correction flow to the browser demo. The next test is whether a housemate can rename an item, remove it and undo a mistake without help. Camera accuracy needs a separate hardware trial.</p>
+              <button type="button" data-jump="fridge-demo">Try a correction ↓</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Observation -->
       <section class="story-section story-section--split">
         <div>
           <p class="section-number">How it started</p>
-          <h2>Observation</h2>
+          <h2>₹200–₹300 in forgotten food</h2>
+          <div class="fridge-photo"><img loading="lazy" src="assets/fridgemate/slide-02.png" alt="An open fridge with stacked containers, produce and covered bowls"></div>
         </div>
         <div class="story-copy">
-          <p>One Friday evening, while deciding what to cook, I opened the fridge and found spoiled tomatoes, overripe fruits and leftovers we had completely forgotten about. Together, it was roughly ₹200–₹300 worth of food — not wasted because we didn't want it, but because we had simply lost track of it.</p>
-          <p>That was when I realized our refrigerator had become an "electric almirah" — good at storing food, but not at helping us remember what was inside.</p>
-          <blockquote>Food can remain unnoticed in the refrigerator until it has already spoiled, with users often realizing it only when they encounter the item again. — hypothesis</blockquote>
+          <p>One Friday evening, I opened the fridge to plan dinner. Behind the other containers I found spoiled tomatoes, overripe fruit and leftovers we’d completely forgotten about.</p>
+          <p>Our fridge had become an “electric almirah”. It kept food out of sight and gave us no reminder of what was inside.</p>
+          <blockquote>My hypothesis was that people often rediscover food only after it has spoiled.</blockquote>
         </div>
       </section>
 
-      <!-- Research -->
       <section class="story-section story-section--tint" id="fridge-research">
-        <p class="section-number">how it is going</p>
-        <h2>Research</h2>
-        <div class="story-copy">
-          <p>To understand whether my initial observation reflected a wider problem, I explored household and fridge food waste through secondary research, surveys, and user interviews. The research helped establish the scale of the problem and understand how commonly stored food ends up being overlooked or wasted in everyday fridge use.</p>
-        </div>
-        <div class="insight-strip">
-          <div><b>68M+</b><span>tonnes of food waste comes from Indian households annually</span></div>
-          <div><b>64%</b><span>linked to food stored/managed in refrigerators</span></div>
-          <div><b>58%</b><span>throws spoiled food from fridge</span></div>
+        <p class="section-number">Research · household food storage</p>
+        <h2>How do people keep track of food?</h2>
+        <div class="field-grid">
+          <div class="sample-panel">
+            <h3>My study</h3>
+            <strong>26</strong> participants
+            <div class="sample-line" aria-hidden="true"><i></i></div>
+            <div class="sample-key">20 survey participants</div>
+            <div class="sample-key">6 interviews</div>
+            <p>I used the survey to look for patterns and interviews to understand how food gets overlooked in everyday routines.</p>
+          </div>
+          <div class="context-panel">
+            <h3>Food waste in context</h3>
+            <strong>68M+ tonnes</strong>
+            <p>Estimated annual food waste from Indian households</p>
+            <div class="context-row"><strong>64%</strong> Linked to refrigerated food</div>
+            <div class="context-row"><strong>58%</strong> Reported discarding spoiled food from the fridge</div>
+            <small>Figures from the project research deck. The original sources and percentage bases are unspecified.</small>
+          </div>
         </div>
       </section>
 
-      <!-- Key Insights -->
       <section class="story-section">
-        <p class="section-number">what i found</p>
-        <h2>Key Insights</h2>
-        <div class="story-copy">
-          <p>After completing the research, I analyzed the survey data and interview responses to identify recurring patterns in how users manage food inside their refrigerators. Synthesizing these findings revealed four key insights that captured the recurring gaps in visibility, awareness, and everyday tracking of stored food.</p>
-        </div>
-        <div class="insight-strip">
-          <div><b>01</b><span>Lack of visibility and awareness</span></div>
-          <div><b>02</b><span>Users often forget what is already inside the fridge</span></div>
-          <div><b>03</b><span>Users forget when the food was stored</span></div>
-          <div><b>04</b><span>Spoilage is often noticed only after obvious signs appear</span></div>
-        </div>
+        <p class="section-number">Four findings · design responses</p>
+        <h2>Where food slips out of mind</h2>
+        <ol class="finding-path">
+          <li><h3>Food goes unseen</h3><p>Put the inventory on the fridge door so it’s visible while planning meals.</p></li>
+          <li><h3>People forget what they have</h3><p>Pair photos with item names so a quick scan brings forgotten food back to mind.</p></li>
+          <li><h3>Storage dates get lost</h3><p>Show the date and elapsed days together so everyone sees the same timeline.</p></li>
+          <li><h3>Spoilage becomes obvious too late</h3><p>Prompt a check of older items. Storage time alone cannot establish freshness.</p></li>
+        </ol>
       </section>
 
       <!-- HMW -->
@@ -497,25 +555,17 @@
 
       <!-- Limitations -->
       <section class="story-section" id="fridge-pivot">
-        <p class="section-number">why it failed</p>
-        <h2>Limitations</h2>
-        <div class="story-copy">
-          <p>Evaluating the first concept revealed several gaps in both the user experience and system feasibility. These limitations showed that the solution was adding effort while still leaving critical gaps in how food was tracked and spoilage was detected.</p>
+        <p class="section-number">Concept review · what changed</p>
+        <h2>Moving the reminder earlier</h2>
+        <div class="pivot-flow">
+          <h3>First concept · detection</h3>
+          <ol><li>Log food by hand</li><li>Wait for a sensor alert</li><li>Search for the spoiled item</li></ol>
+          <h3>Revised concept · visibility</h3>
+          <ol><li>Suggest an item on entry</li><li>Show its age at mealtime</li><li>Use it or correct the record</li></ol>
         </div>
-        <div class="insight-strip">
-          <div><b>①</b><span>Too much manual effort</span></div>
-          <div><b>②</b><span>The inventory loop was incomplete</span></div>
-          <div><b>③</b><span>Spoilage detection was difficult to attribute</span></div>
-          <div><b>④</b><span>The solution intervened too late</span></div>
-        </div>
-      </section>
-
-      <!-- Pivot -->
-      <section class="story-section story-section--tint">
-        <p class="section-number">what i changed</p>
-        <h2>Shifting the approach</h2>
         <div class="story-copy">
-          <p>The limitations of the first concept changed how I approached the solution. Rather than building a system that depended on users to manually log food and then waited for signs of spoilage, I shifted toward maintaining an automatic record of what was inside the fridge and how long it had been there.</p>
+          <p>The first flow depended on everyone logging food and removing old entries. A sensor alert still left someone searching for the source. I moved the decision to mealtime, when the household can still choose what to cook.</p>
+          <p>The trade-off is accuracy. Automatic capture only saves effort if correcting a mistaken entry takes less work than keeping a list by hand.</p>
         </div>
       </section>
 
@@ -535,21 +585,41 @@
         <p class="section-number">what it does</p>
         <h2>Key Features</h2>
         <div class="story-copy">
-          <p>After identifying the gaps in the initial concept and revisiting the key insights from the research, the solution was refined into FridgeMate. The revised concept integrates features that directly respond to the user problems uncovered during the process.</p>
+          <p>The design connects three steps. Automatic capture remains a technical assumption, especially when containers look alike or hide one another.</p>
         </div>
-        <div class="insight-strip">
-          <div><b>🔍</b><span>Automatic Inventory Tracking</span></div>
-          <div><b>⏱</b><span>Storage-Time Tracking</span></div>
-          <div><b>👁</b><span>Inventory Visibility</span></div>
-          <div><b>🎯</b><span>Predictive Attention</span></div>
-          <div><b>🔔</b><span>Timely Alerts</span></div>
+        <ol class="decision-grid">
+          <li><h3>01 · Capture</h3><p>A camera would suggest an item and record when it entered. A low-confidence match needs a quick correction.</p></li>
+          <li><h3>02 · Review</h3><p>The door display groups items by category. Each row pairs a photo with a date and elapsed days.</p></li>
+          <li><h3>03 · Resolve</h3><p>A reminder opens the relevant item. A household member can correct its name or remove it after use.</p></li>
+        </ol>
+      </section>
+
+      <section class="story-section story-section--tint" id="fridge-demo">
+        <p class="section-number">Interactive exploration · sample inventory</p>
+        <h2>What if the camera gets it wrong?</h2>
+        <div class="demo-layout">
+          <div class="story-copy">
+            <p>Imagine the container labelled “Soup” holds dal. Open the item, correct its name, then remove it after lunch.</p>
+            <p>I built this browser demo to explore recovery from a wrong match. It uses sample data and resets when you reopen the study.</p>
+            <p>The original screen below uses coloured day badges. Here, a written reminder separates the action from the item’s age.</p>
+          </div>
+          <div class="inventory" aria-label="FridgeMate demo" role="group"></div>
+        </div>
+      </section>
+      <!-- Final UI screens -->
+      <figure class="case-slide-figure">
+        <img src="assets/fridgemate/slide-11.png" alt="FridgeMate inventory and annotated copy showing food photos, storage dates, age badges and reminders" loading="lazy">
+      </figure>
+      <section class="story-section" id="fridge-review">
+        <p class="section-number">Reflection · proposed usability study</p>
+        <h2>Can people trust the list?</h2>
+        <div class="story-copy">
+          <p>The shift to passive tracking moved the work from logging every item to resolving occasional mistakes. If mistakes are frequent, a simple shared list may take less effort.</p>
+          <p>I’d ask five people who share a fridge to find an older item, explain the reminder, correct a mismatch and remove a used item. I’d record unaided completion, errors and requests for help, then repeat the tasks with keyboard navigation and without colour cues.</p>
+          <p>The demo can test comprehension. Measuring recognition errors and changes in food waste would require a working camera and a longer household trial.</p>
         </div>
       </section>
 
-      <!-- Final UI screens -->
-      <figure class="case-slide-figure">
-        <img src="assets/fridgemate/slide-11.png" alt="FridgeMate final app screens — inventory list with annotated feature callouts" loading="lazy">
-      </figure>
     </article>
   </template>
 
@@ -566,6 +636,10 @@
             <span><b>Modality</b> Immersive Spatial VR (6-DoF)</span>
             <span><b>Art Worlds</b> Kalamkari, Madhubani, Pichwai, Warli</span>
           </div>
+          <div class="study-actions">
+            <button type="button" data-jump="gatha-showcase">Explore the scenes ↓</button>
+            <span data-reading-time></span>
+          </div>
         </div>
         <div class="gatha-hero-visual">
           <figure class="gatha-hero-figure">
@@ -577,6 +651,7 @@
 
       <nav class="story-nav story-nav--gatha" aria-label="Gatha case study sections">
         <button type="button" data-jump="gatha-overview">Overview</button>
+        <button type="button" data-jump="gatha-process">Process</button>
         <button type="button" data-jump="gatha-observation">Observation</button>
         <button type="button" data-jump="gatha-hmw">The Gap</button>
         <button type="button" data-jump="gatha-research">Research &amp; Data</button>
@@ -586,6 +661,7 @@
         <button type="button" data-jump="gatha-spatial">Spatial UX</button>
         <button type="button" data-jump="gatha-iteration">Lo-Fi to Hi-Fi</button>
         <button type="button" data-jump="gatha-showcase">VR Showcase</button>
+        <button type="button" data-jump="gatha-test">Evaluation</button>
         <button type="button" data-jump="gatha-reflection">Reflection</button>
       </nav>
 
@@ -599,6 +675,51 @@
           <p>Traditional Indian art forms—such as Kalamkari, Madhubani, Warli, and Pichwai—carry centuries of folklore, ecological intimacy, and handmade mastery. Yet in typical museum environments, visitors encounter them as static framed objects accompanied by brief wall cards.</p>
           <p><strong>Gatha</strong> is an in-museum VR learning installation that allows museum visitors to step into the world surrounding an Indian art form, discover its cultural history and natural making processes, and apply what they learn through an interactive, tactile creation experience.</p>
           <div class="problem-statement">Instead of placing Indian art inside a virtual museum, Gatha places the visitor inside the world behind the art.</div>
+        </div>
+      </section>
+
+      <section class="story-section process" id="gatha-process">
+        <p class="section-number">Design process · explore the steps</p>
+        <h2>From a gallery question to a brushstroke</h2>
+        <div class="process-steps" role="group" aria-label="Design stages">
+          <button type="button" aria-pressed="true" aria-controls="gatha-stage-0"><b>01</b> Observe</button>
+          <button type="button" aria-pressed="false" aria-controls="gatha-stage-1"><b>02</b> Choose</button>
+          <button type="button" aria-pressed="false" aria-controls="gatha-stage-2"><b>03</b> Prototype</button>
+          <button type="button" aria-pressed="false" aria-controls="gatha-stage-3"><b>04</b> Evaluate</button>
+        </div>
+        <div aria-live="polite">
+          <div class="process-stage" id="gatha-stage-0">
+            <img src="assets/gatha/museum-observation.webp" alt="Textiles on display in a museum gallery" loading="lazy">
+            <div>
+              <h3>What does a label leave out?</h3>
+              <p>Across five museum visits, I watched where people stopped and what they did next. Visitors asked how colours were made. That question gave me a specific part of the craft to design around.</p>
+              <button type="button" data-jump="gatha-research">See the fieldwork ↓</button>
+            </div>
+          </div>
+          <div class="process-stage" id="gatha-stage-1" hidden>
+            <img src="assets/gatha/wireframe-mode-choice.webp" alt="Early spatial sketch of history and making paths" loading="lazy">
+            <div>
+              <h3>Let visitors choose where to begin</h3>
+              <p>A narrated tour could explain the pigment. A virtual workbench could let visitors try using it. I kept history and making as separate entry points so curiosity could lead in either direction.</p>
+              <button type="button" data-jump="gatha-whyvr">Explore the trade-offs ↓</button>
+            </div>
+          </div>
+          <div class="process-stage" id="gatha-stage-2" hidden>
+            <img src="assets/gatha/hifi-tool-prep.webp" alt="Virtual brush and pigment preparation scene" loading="lazy">
+            <div>
+              <h3>Make the brush show its state</h3>
+              <p>A written prompt tells visitors to dip the brush. I proposed a colour change on the tip to give them a way to see when the brush is ready, without looking away from the workbench.</p>
+              <button type="button" data-jump="gatha-iteration">Compare the iterations ↓</button>
+            </div>
+          </div>
+          <div class="process-stage" id="gatha-stage-3" hidden>
+            <img src="assets/gatha/vr-pigment-scene.webp" alt="Curved VR workbench with pigments and cloth" loading="lazy">
+            <div>
+              <h3>Can visitors make the first mark?</h3>
+              <p>In a headset study I would observe whether people notice the pigment, reach the cloth comfortably and put a stroke where they intend. I would record missed attempts and any cues they need.</p>
+              <button type="button" data-jump="gatha-test">Read the study plan ↓</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -636,29 +757,25 @@
 
       <!-- Section 04: Research & Data Visualization -->
       <section class="story-section story-section--tint" id="gatha-research">
-        <p class="section-number">04 · How it is going</p>
-        <h2>Research &amp; Field Investigation</h2>
-        <div class="story-copy">
-          <p>To validate the initial observation and map visitor behaviors, I used a structured mixed-methods approach combining contextual inquiry, informal visitor conversations, and a comprehensive scan of existing exhibition technologies across India and internationally.</p>
-        </div>
-
-        <!-- Numerical Data Stats Strip -->
-        <div class="insight-strip gatha-data-strip">
-          <div class="stat-card">
-            <b>40</b>
-            <span>Visitors engaged in contextual inquiry &amp; informal conversations</span>
+        <p class="section-number">04 · Field research</p>
+        <h2>What makes museum visitors pause?</h2>
+        <div class="field-grid">
+          <div class="sample-panel">
+            <h3>Visitor research</h3>
+            <strong>40</strong> visitors engaged
+            <div class="dot-field" aria-hidden="true"></div>
+            <p>Field observations and informal conversations</p>
+            <strong>10</strong> interviews
+            <div class="dot-field single" aria-hidden="true"></div>
+            <small>These groups may overlap. Each dot represents one visitor or interview in its group.</small>
           </div>
-          <div class="stat-card">
-            <b>2</b>
-            <span>Exhibition modes observed: static vitrines vs. interactive installations</span>
-          </div>
-          <div class="stat-card">
-            <b>5</b>
-            <span>Museums visited across Delhi &amp; regional cultural galleries</span>
-          </div>
-          <div class="stat-card">
-            <b>5</b>
-            <span>Exhibition formats benchmarked across global &amp; Indian spaces</span>
+          <div class="context-panel">
+            <h3>Inside the galleries</h3>
+            <div class="context-row"><strong>5</strong> Museums visited</div>
+            <div class="context-row"><strong>2</strong> Display types observed</div>
+            <p>I followed where people paused at static display cases and how they took part at interactive installations.</p>
+            <div class="context-row"><strong>5</strong> Formats compared</div>
+            <p>Four existing ways to explore an exhibit alongside the proposed Gatha VR experience.</p>
           </div>
         </div>
 
@@ -689,7 +806,7 @@
 
         <!-- Data Visualization: Comparative Matrix of Museum Mediums -->
         <h3 class="gatha-subhead">Comparative Analysis: Evaluating Museum Information Formats</h3>
-        <p class="story-copy-lead">Benchmarking 5 prevailing exhibition mediums across engagement depth, cognitive load, and tactile recall:</p>
+        <p class="story-copy-lead">How each format presents information and what visitors can do with it.</p>
         
         <div class="data-viz-wrap">
           <table class="data-viz-table" aria-label="Comparison of museum information formats">
@@ -698,7 +815,7 @@
                 <th scope="col">Exhibition Format</th>
                 <th scope="col">Visitor Agency</th>
                 <th scope="col">Contextual Depth</th>
-                <th scope="col">Tactile &amp; Making Recall</th>
+                <th scope="col">Visitor action</th>
                 <th scope="col">Museum Experience Flow</th>
               </tr>
             </thead>
@@ -707,35 +824,35 @@
                 <th scope="row"><strong>Wall Labels &amp; Cards</strong></th>
                 <td><span class="viz-pill viz-pill--low">Low (Passive)</span></td>
                 <td>Fragmented text (20–40 words)</td>
-                <td><span class="viz-bar"><i style="width:0%"></i><b>0%</b></span></td>
+                <td>Read a label</td>
                 <td>Breaks visual focus on artwork</td>
               </tr>
               <tr>
                 <th scope="row"><strong>Audio &amp; Mobile Guides</strong></th>
                 <td><span class="viz-pill viz-pill--mid">Medium (Linear)</span></td>
                 <td>Narrated overview</td>
-                <td><span class="viz-bar"><i style="width:10%"></i><b>10%</b></span></td>
+                <td>Listen to narration</td>
                 <td>Tethers visitor to phone screen</td>
               </tr>
               <tr>
                 <th scope="row"><strong>Touchscreen Kiosks</strong></th>
                 <td><span class="viz-pill viz-pill--mid">Medium (2D Tap)</span></td>
                 <td>Searchable database</td>
-                <td><span class="viz-bar"><i style="width:25%"></i><b>25%</b></span></td>
+                <td>Tap and search</td>
                 <td>Bottlenecks flow; flat glass tapping</td>
               </tr>
               <tr>
                 <th scope="row"><strong>Immersive Projection Rooms</strong></th>
                 <td><span class="viz-pill viz-pill--mid">Passive Spectacle</span></td>
                 <td>Atmospheric visuals</td>
-                <td><span class="viz-bar"><i style="width:15%"></i><b>15%</b></span></td>
+                <td>Watch a projection</td>
                 <td>High spectacle, low personal agency</td>
               </tr>
               <tr class="highlight-row">
                 <th scope="row"><strong>Gatha Spatial VR</strong><span class="badge-recommended">Proposed</span></th>
                 <td><span class="viz-pill viz-pill--high">High (Full 3D Agency)</span></td>
                 <td>Holistic: Story + Environment + Process</td>
-                <td><span class="viz-bar viz-bar--accent"><i style="width:90%"></i><b>90% Hands-on</b></span></td>
+                <td>Dip a brush and paint</td>
                 <td>Self-contained interactive exhibit booth</td>
               </tr>
             </tbody>
@@ -765,7 +882,7 @@
           <div class="insight-card">
             <div class="insight-card__badge">Insight 02</div>
             <h3>Interaction encouraged participation</h3>
-            <p>Galleries with hands-on elements saw visitors actively engaging with peers, asking questions, and spending up to 3× longer exploring the exhibit compared to purely visual vitrines.</p>
+            <p>At hands-on exhibits I saw visitors ask questions and share discoveries with one another. That suggested a reason to give visitors a task of their own.</p>
             <div class="design-implication">
               <strong>Design Implication</strong>
               <span>Shift learning from passive text consumption to active, embodied discovery.</span>
@@ -799,7 +916,7 @@
         <p class="section-number">06 · Why I made it</p>
         <h2>Why VR? From Information Layer to Participatory Exhibit</h2>
         <div class="story-copy">
-          <p>Rather than designing another mobile app that pulls visitors' eyes down to a smartphone screen, Virtual Reality offered a medium capable of combining spatial storytelling, contextual scale, and tactile craft gestures in one installation.</p>
+          <p>I chose VR for the moment when a visitor picks up a brush. An audio guide can explain the craft while the artwork stays in sight. A shared touchscreen lets a group explore together. VR lets one person rehearse the gesture at the scale of a workbench, but the headset blocks the gallery and limits how many visitors can participate at once.</p>
         </div>
 
         <div class="evidence-grid">
@@ -953,7 +1070,7 @@
               </figure>
               <figure>
                 <img src="assets/gatha/hifi-world-select.webp" alt="High-fidelity world selector with art previews" loading="lazy">
-                <figcaption><span class="badge-hifi">Hi-Fi Spatial Frame</span> Polished tactile cards with preview art &amp; gentle hover depth.</figcaption>
+                <figcaption><span class="badge-hifi">Hi-Fi Spatial Frame</span> Preview images help visitors choose an unfamiliar art form by sight. Can they tell which card is active?</figcaption>
               </figure>
             </div>
           </div>
@@ -971,7 +1088,7 @@
               </figure>
               <figure>
                 <img src="assets/gatha/hifi-mode-choice.webp" alt="High-fidelity dual path interface cards in VR" loading="lazy">
-                <figcaption><span class="badge-hifi">Hi-Fi Spatial Frame</span> Floating HUD integrated into the ambient heritage environment.</figcaption>
+                <figcaption><span class="badge-hifi">Hi-Fi Spatial Frame</span> Both paths stay in the gallery setting. Can visitors start painting without assuming history is required?</figcaption>
               </figure>
             </div>
           </div>
@@ -989,7 +1106,7 @@
               </figure>
               <figure>
                 <img src="assets/gatha/hifi-tool-prep.webp" alt="High-fidelity brush dipping interaction with feedback" loading="lazy">
-                <figcaption><span class="badge-hifi">Hi-Fi Spatial Frame</span> Natural pigment saturation on bristles with tactile haptic pulse.</figcaption>
+                <figcaption><span class="badge-hifi">Hi-Fi Spatial Frame</span> The brush tip changes colour to signal that pigment is loaded. A vibration could reinforce that cue.</figcaption>
               </figure>
             </div>
           </div>
@@ -998,16 +1115,16 @@
           <div class="compare-card">
             <div class="compare-header">
               <span class="compare-step-num">Step 04</span>
-              <h4>Active Painting on Fabric</h4>
+              <h4>Art in its village setting</h4>
             </div>
             <div class="compare-images">
               <figure>
-                <img src="assets/gatha/wireframe-painting.webp" alt="Lo-fi wireframe for coloring on fabric in VR" loading="lazy">
-                <figcaption><span class="badge-lofi">Lo-Fi Wireframe</span> Mapping touch bounds and canvas alignment in 3D coordinate space.</figcaption>
+                <img src="assets/gatha/wireframe-painting.webp" alt="Village scene with a circular gathering" loading="lazy">
+                <figcaption><span class="badge-lofi">Lo-Fi Wireframe</span> A circular gathering anchors the village scene.</figcaption>
               </figure>
               <figure>
-                <img src="assets/gatha/hifi-painting.webp" alt="High-fidelity painting experience on fabric" loading="lazy">
-                <figcaption><span class="badge-hifi">Hi-Fi Spatial Frame</span> Expressive Kalamkari line-work with organic ink spread on woven cloth.</figcaption>
+                <img src="assets/gatha/hifi-painting.webp" alt="Village gathering illustrated in Warli style" loading="lazy">
+                <figcaption><span class="badge-hifi">Hi-Fi Spatial Frame</span> The earth-toned palette and white figures carry the style of Warli painting into the environment.</figcaption>
               </figure>
             </div>
           </div>
@@ -1050,24 +1167,24 @@
           <!-- Scene 3 -->
           <article class="vr-scene-card">
             <div class="vr-scene-media">
-              <img src="assets/gatha/vr-pigment-scene.webp" alt="Close-up of earthen pigment pot and handcrafted kalam brush" loading="lazy">
+              <img src="assets/gatha/vr-pigment-scene.webp" alt="Curved workspace showing pigment pots and a cloth pattern" loading="lazy">
             </div>
             <div class="vr-scene-caption">
               <span class="vr-scene-tag">Scene 03 · Tactile Craft Preparation</span>
               <h3>Handling Raw Organic Pigments</h3>
-              <p>Guided by intuitive contextual prompts ("Pick the brush and dip it in the red color"), visitors experience the weight of the bamboo pen and the tactile viscosity of madder-root dye.</p>
+              <p>A prompt asks visitors to dip the brush in red pigment. The pots sit beside the cloth so the next action stays in view.</p>
             </div>
           </article>
 
           <!-- Scene 4 -->
           <article class="vr-scene-card">
             <div class="vr-scene-media">
-              <img src="assets/gatha/vr-painting-canvas.webp" alt="Final Kalamkari painting canvas with traditional motif" loading="lazy">
+              <img src="assets/gatha/hifi-tool-prep.webp" alt="Kalamkari cloth with an outlined motif and three pigments" loading="lazy">
             </div>
             <div class="vr-scene-caption">
               <span class="vr-scene-tag">Scene 04 · Guided Painting &amp; Creation</span>
               <h3>Creating the Living Art Piece</h3>
-              <p>Applying dye directly onto treated cotton cloth, visitors bring the Tree of Life motif to life. Leaving the experience with a felt appreciation of the physical labor behind traditional art.</p>
+              <p>The outlined motif gives visitors a place to try their first stroke. The proposed exercise connects the preparation of pigment to the work of filling a pattern.</p>
             </div>
           </article>
         </div>
@@ -1092,6 +1209,15 @@
       </section>
 
       <!-- Section 12: Reflection & Validation -->
+      <section class="story-section story-section--tint" id="gatha-test">
+        <p class="section-number">Proposed headset study</p>
+        <h2>Can a first-time visitor paint independently?</h2>
+        <div class="decision-grid">
+          <div><h3>Find a path</h3><p>Ask five visitors to select an art form, find its history and switch to making. Record wrong turns and requests for guidance.</p></div>
+          <div><h3>Reach the canvas</h3><p>Offer seated or standing use and either hand. Watch for overreaching and missed strokes. Stop at any discomfort.</p></div>
+          <div><h3>Leave freely</h3><p>Check whether visitors can pause and exit independently. Explore captioned instructions and a tabletop version for visitors who prefer to skip the headset.</p></div>
+        </div>
+      </section>
       <section class="story-section story-section--split" id="gatha-reflection">
         <div>
           <p class="section-number">12 · Reflection</p>
@@ -1099,7 +1225,7 @@
         </div>
         <div class="story-copy">
           <p>Gatha pushed my practice beyond flat screen design into choreographing spatial attention, ergonomics, and cultural reverence. In VR, interaction is not just about button states—it is about human reach distances, visual comfort cones, and respecting the sacred traditions of indigenous artisans.</p>
-          <p>The experience demonstrates that emerging spatial technology can serve cultural preservation when designed with restraint and deep user understanding.</p>
+          <p>A convincing painting interaction still leaves a cultural question open. Which parts of the craft can a short simulation communicate faithfully? I would review those choices with practitioners before a museum trial.</p>
           <div class="next-box next-box--gatha">
             <h3>Planned Next Validations</h3>
             <ul>

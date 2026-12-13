@@ -247,6 +247,22 @@ function openCaseStudy(name) {
   caseTitle.textContent =
     article.dataset.caseTitle || "Case study";
 
+  const words = article.textContent.trim().split(/\s+/).length;
+  article.querySelector("[data-reading-time]").textContent =
+    Math.ceil(words / 200) + " min read";
+  const inventory = article.querySelector(".inventory");
+  if (inventory) setupInventory(inventory);
+  const process = article.querySelector(".process");
+  const steps = process.querySelectorAll(".process-steps button");
+  steps.forEach(step => {
+    step.addEventListener("click", () => {
+      steps.forEach(button => {
+        const selected = button === step;
+        button.setAttribute("aria-pressed", String(selected));
+        process.querySelector("#" + button.getAttribute("aria-controls")).hidden = !selected;
+      });
+    });
+  });
   caseScroll.replaceChildren(fragment);
 
   caseScroll.scrollTop = 0;
@@ -346,6 +362,8 @@ document.addEventListener("click", (event) => {
     const targetEl = caseScroll.querySelector(`#${targetId}`);
 
     if (targetEl) {
+      targetEl.tabIndex = -1;
+      targetEl.focus({ preventScroll: true });
       targetEl.scrollIntoView({
         behavior: reducedMotion.matches ? "auto" : "smooth",
         block: "start"
@@ -744,3 +762,80 @@ function checkHashRoute() {
 window.addEventListener("DOMContentLoaded", checkHashRoute);
 window.addEventListener("hashchange", checkHashRoute);
 checkHashRoute();
+
+// State belongs to the cloned case study and is discarded when it closes.
+function setupInventory(panel) {
+  const sample = ["Soup", "Spinach", "Apples"];
+  const ages = [5, 3, 1];
+  let names = sample.slice();
+  let selected = 0;
+
+  function show(view, focus = true) {
+    panel.replaceChildren();
+    const heading = document.createElement("h3");
+    heading.tabIndex = -1;
+    panel.append(heading);
+
+    function button(label, action) {
+      const control = document.createElement("button");
+      control.type = "button";
+      control.textContent = label;
+      control.onclick = action;
+      panel.append(control);
+    }
+    const home = () => show("list");
+    if (view === "list") {
+      heading.textContent = "Your fridge";
+      if (names[0]) button("Reminder · Review oldest item →", () => {
+        selected = 0;
+        show("detail");
+      });
+      names.forEach((name, index) => {
+        if (name) button(name + " · " + ages[index] + (ages[index] === 1 ? " day" : " days"), () => {
+          selected = index;
+          show("detail");
+        });
+      });
+      if (!names.some(Boolean)) heading.textContent = "Your fridge is empty";
+      button("Reset sample", () => { names = sample.slice(); home(); });
+    } else if (view === "detail") {
+      heading.textContent = names[selected] + " · stored " + ages[selected] + (ages[selected] === 1 ? " day ago" : " days ago");
+      button("Correct name", () => show("edit"));
+      button("Remove item", () => show("confirm"));
+      button("Back to inventory", home);
+    } else if (view === "edit") {
+      heading.textContent = "Correct name";
+      const form = document.createElement("form");
+      const input = document.createElement("input");
+      input.setAttribute("aria-label", "Item name");
+      input.value = names[selected];
+      input.required = true;
+      input.maxLength = 24;
+      input.pattern = ".*\\S.*";
+      const save = document.createElement("button");
+      save.textContent = "Save name";
+      form.append(input, save);
+      panel.append(form);
+      form.onsubmit = event => {
+        event.preventDefault();
+        names[selected] = input.value.trim();
+        show("detail");
+      };
+      button("Cancel", () => show("detail"));
+      input.select();
+      return;
+    } else if (view === "confirm") {
+      heading.textContent = "Remove " + names[selected] + "?";
+      button("Confirm removal", () => show("removed"));
+      button("Cancel", () => show("detail"));
+    } else {
+      const previous = names[selected];
+      names[selected] = null;
+      heading.textContent = previous + " removed";
+      button("Undo", () => { names[selected] = previous; home(); });
+      button("Back to inventory", home);
+    }
+    if (focus) heading.focus({ preventScroll: true });
+  }
+  show("list", false);
+}

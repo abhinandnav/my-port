@@ -7,7 +7,7 @@ A responsive, dependency-free portfolio built around Abhinandna's illustrated cr
 The project is plain HTML, CSS and JavaScript. Open `index.html` directly, or serve the folder for the most consistent browser behaviour:
 
 ```bash
-python3 -m http.server 4173 --directory abhinandna-portfolio
+python3 -m http.server 4173
 ```
 
 Then visit `http://localhost:4173`.
@@ -32,3 +32,7 @@ Graphic work and photographs use a full-containment gallery stage: every item is
 - `assets/` — optimized artwork, photography, Gatha prototype scenes and résumé PDF
 
 No build step or external package is required.
+
+## Case-study review
+
+FridgeMate includes a sample inventory with correction, removal, undo and reset. Gatha presents a visual walkthrough. See the [review and testing guide](REVIEW.md) for evidence gaps, task scripts and a timed presentation outline.
